@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dove — Archivo & Traducciones</title>
+  <title>dove — Original Stories &amp; Notes</title>
   <style>
     /* =======================================================
        CAJITA DE COLORES (cambia solo estos códigos cuando quieras)
@@ -180,7 +180,7 @@
       color: var(--texto-suave);
     }
 
-    /* Pestañas interactivas para traducciones */
+    /* Pestañas: Story / Notes */
     .tabs {
       display: flex;
       gap: 6px;
@@ -271,25 +271,25 @@
       <div class="caja-sidebar">
         <div class="banner-titulo">
           <h1>dove</h1>
-          <p>archivo & traducciones</p>
+          <p>original fiction &amp; notes</p>
         </div>
         <ul class="menu">
-          <li><a href="#inicio"><span>Inicio</span></a></li>
-          <li><a href="#reglas"><span>Reglas y guía</span></a></li>
-          <li><a href="#progreso"><span>Estado actual</span></a></li>
-          <li><a href="#directorios"><span>Directorios</span></a></li>
-          <li><a href="#ejemplo-cap"><span>Ejemplo interactivo</span></a></li>
+          <li><a href="#inicio"><span>Home</span></a></li>
+          <li><a href="#reglas"><span>About &amp; Notes</span></a></li>
+          <li><a href="#progreso"><span>Status</span></a></li>
+          <li><a href="#directorios"><span>Directories</span></a></li>
+          <li><a href="#ejemplo-cap"><span>Sample Chapter</span></a></li>
         </ul>
       </div>
 
       <div class="caja-sidebar perfil">
         <div class="avatar">🕊️</div>
         <h2>ramitaonacloud</h2>
-        <p>Espacio personal para textos, historias y traducciones.</p>
+        <p>Original stories in English with author &amp; lore notes.</p>
         <div class="stats">
-          <div><strong>1</strong>entrada</div>
-          <div><strong>2</strong>categorías</div>
-          <div><strong>3</strong>etiquetas</div>
+          <div><strong>1</strong>story</div>
+          <div><strong>1</strong>dir</div>
+          <div><strong>2</strong>tags</div>
         </div>
       </div>
     </aside>
@@ -297,73 +297,71 @@
     <!-- COLUMNA DERECHA -->
     <main class="contenido">
 
-      <!-- Tarjeta: Reglas / Bienvenida -->
+      <!-- Tarjeta: Bienvenida -->
       <article class="tarjeta" id="reglas">
-        <h2>Bienvenida &amp; Guía rápida</h2>
+        <h2>About &amp; Reading Notes</h2>
         <div class="meta">
-          <span class="tag">Info</span>
-          <span class="tag">Guía</span>
+          <span class="tag">Original</span>
+          <span class="tag">English</span>
         </div>
-        <p>Este es tu sitio base estilo <strong>Gemini</strong>. Puedes editar cualquier texto desde GitHub haciendo clic en el ícono del lápiz del archivo <code>index.html</code>.</p>
-        <p><strong>Puedes editar:</strong> tus reglas de uso, qué proyectos tienes en curso y el índice de tus historias o traducciones.</p>
+        <p>Original fiction written in English. Japanese adaptations are kept off the main reader for now while I keep studying the language.</p>
+        <p>Click <strong>Notes</strong> inside any chapter—or open the collapsible boxes—for behind-the-scenes context, phrasing choices, and character details.</p>
       </article>
 
       <!-- Tarjeta: Estado actual -->
       <article class="tarjeta" id="progreso">
-        <h2>Estado actual</h2>
-        <div class="meta">Actualizado: 2026</div>
+        <h2>Current Status</h2>
+        <div class="meta">Updated: December 2026</div>
         <ul>
-          <li><strong>En curso:</strong> Armando la estructura base de la página.</li>
-          <li><strong>Próximo:</strong> Subir el primer capítulo o masterpost.</li>
+          <li><strong>Writing:</strong> Drafting original chapters and annotations in English.</li>
+          <li><strong>JP adaptation:</strong> On hold / WIP (not published here yet).</li>
         </ul>
       </article>
 
       <!-- Tarjeta: Directorios -->
       <article class="tarjeta" id="directorios">
-        <h2>Directorios</h2>
-        <div class="meta"><span class="tag">Índice</span></div>
+        <h2>Directories</h2>
+        <div class="meta"><span class="tag">Index</span></div>
         <ul class="lista-directorio">
-          <li><a href="#ejemplo-cap">Capítulo de ejemplo (interactivo)</a> <span>WIP</span></li>
-          <li><a href="#reglas">Guía y créditos</a> <span>Fijo</span></li>
+          <li><a href="#ejemplo-cap">Chapter 01 — Sample (with Notes)</a> <span>Draft</span></li>
+          <li><a href="#reglas">About &amp; Notes</a> <span>Pinned</span></li>
         </ul>
       </article>
 
-      <!-- Tarjeta: Ejemplo de traducción / capítulo interactivo -->
+      <!-- Tarjeta: Capítulo original en inglés + Notas -->
       <article class="tarjeta" id="ejemplo-cap">
-        <h2>Capítulo de ejemplo (interactivo)</h2>
+        <h2>Chapter 01 — Sample</h2>
         <div class="meta">
-          <span class="tag">Traducción</span>
-          <span class="tag">Demo</span>
+          <span class="tag">Original Fiction</span>
+          <span class="tag">EN</span>
         </div>
 
-        <!-- Botones de pestañas -->
+        <!-- Botones de pestañas: solo Story y Notes -->
         <div class="tabs">
-          <button class="tab-btn activo" onclick="cambiarTab(this, 'es')">Español</button>
-          <button class="tab-btn" onclick="cambiarTab(this, 'en')">Original / EN</button>
-          <button class="tab-btn" onclick="cambiarTab(this, 'notas')">Notas</button>
+          <button class="tab-btn activo" onclick="cambiarTab(this, 'story-1')">Story (EN)</button>
+          <button class="tab-btn" onclick="cambiarTab(this, 'notes-1')">Notes</button>
         </div>
 
-        <div id="es" class="tab-panel activo">
-          <p><strong>Personaje A:</strong> —Llegamos justo antes de que cerraran las puertas.</p>
-          <p><strong>Personaje B:</strong> —Te dije que correr valía la pena.</p>
+        <div id="story-1" class="tab-panel activo">
+          <p><strong>Character A:</strong> "We made it just before they closed the gates."</p>
+          <p><strong>Character B:</strong> "I told you running would be worth it."</p>
           <details>
-            <summary>Ver nota de traducción (clic para abrir)</summary>
-            <p>Aquí puedes explicar un juego de palabras, un apodo o contexto cultural sin llenar el texto principal.</p>
+            <summary>Author note (click to expand)</summary>
+            <p>Drop phrasing thoughts, imagery reminders, or foreshadowing here without cluttering the scene.</p>
           </details>
         </div>
 
-        <div id="en" class="tab-panel">
-          <p><strong>Character A:</strong> "We made it just before they closed the gates."</p>
-          <p><strong>Character B:</strong> "I told you running would be worth it."</p>
-        </div>
-
-        <div id="notas" class="tab-panel">
-          <p>Espacio libre para notas de contexto, fecha de la historia o lista de personajes que aparecen en esta escena.</p>
+        <div id="notes-1" class="tab-panel">
+          <p>Scene context, tone cues, character beats, and anything you want to keep in mind for future revisions.</p>
+          <details>
+            <summary>Lore / continuity note</summary>
+            <p>Keep track of timelines, motifs, or callbacks to earlier chapters.</p>
+          </details>
         </div>
       </article>
 
       <footer>
-        © 2026 dove · Alojado en GitHub Pages
+        © 2026 dove · Hosted on GitHub Pages
       </footer>
     </main>
   </div>
