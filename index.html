@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dove — Archivo & Traducciones</title>
+  <style>
+    /* =======================================================
+       CAJITA DE COLORES (cambia solo estos códigos cuando quieras)
+       ======================================================= */
+    :root {
+      --fondo: #f5f5f5;           /* Fondo gris clarito clásico de Gemini */
+      --tarjeta: #ffffff;         /* Fondo de los recuadros blancos */
+      --texto: #333333;           /* Color principal de la letra */
+      --texto-suave: #777777;     /* Fechas, etiquetas y subtítulos */
+      --borde: #e5e5e5;           /* Líneas finitas */
+      --acento: #222222;          /* Barra superior y detalles */
+      --link: #3b6ea5;            /* Color de enlaces y botones activos */
+      --fondo-nota: #f9f9fb;      /* Fondo de las notas desplegables */
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.65;
+    }
+
+    /* Estructura principal en 2 columnas estilo NexT Gemini */
+    .contenedor {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 24px;
+      padding: 20px 16px 60px;
+      align-items: start;
+    }
+
+    /* Barra lateral izquierda (Sidebar fija) */
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .caja-sidebar {
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      overflow: hidden;
+    }
+
+    .banner-titulo {
+      background: var(--acento);
+      color: #fff;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .banner-titulo h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .banner-titulo p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    .menu {
+      list-style: none;
+      margin: 0;
+      padding: 8px 0;
+    }
+
+    .menu a {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 20px;
+      color: var(--texto);
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: background 0.15s;
+    }
+
+    .menu a:hover {
+      background: var(--fondo);
+      color: var(--link);
+    }
+
+    .perfil {
+      padding: 18px 16px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: var(--fondo);
+      border: 2px solid var(--borde);
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    .perfil h2 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+    }
+
+    .perfil p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--texto-suave);
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--borde);
+      font-size: 0.8rem;
+    }
+
+    .stats strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--texto);
+    }
+
+    /* Columna derecha (Contenido principal) */
+    .contenido {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .tarjeta {
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      padding: 28px 32px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+
+    .tarjeta h2 {
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+      font-weight: 600;
+      border-bottom: 1px solid var(--borde);
+      padding-bottom: 8px;
+    }
+
+    .meta {
+      font-size: 0.82rem;
+      color: var(--texto-suave);
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--fondo);
+      border: 1px solid var(--borde);
+      padding: 1px 8px;
+      border-radius: 3px;
+      font-size: 0.78rem;
+      margin-right: 4px;
+      color: var(--texto-suave);
+    }
+
+    /* Pestañas interactivas para traducciones */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--borde);
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: none;
+      padding: 7px 14px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: var(--texto-suave);
+      border-radius: 4px 4px 0 0;
+    }
+
+    .tab-btn.activo {
+      background: var(--tarjeta);
+      border-color: var(--borde);
+      color: var(--link);
+      font-weight: 600;
+      position: relative;
+      top: 1px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.activo { display: block; }
+
+    /* Notas desplegables */
+    details {
+      background: var(--fondo-nota);
+      border-left: 3px solid var(--link);
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-size: 0.9rem;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--link);
+    }
+
+    /* Bloques de directorio */
+    .lista-directorio {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+    }
+
+    .lista-directorio li {
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--borde);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+    }
+
+    .lista-directorio a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .lista-directorio a:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--texto-suave);
+      margin-top: 10px;
+    }
+
+    /* Adaptación a celular */
+    @media (max-width: 768px) {
+      .contenedor { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .tarjeta { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contenedor">
+    <!-- BARRA LATERAL IZQUIERDA -->
+    <aside class="sidebar">
+      <div class="caja-sidebar">
+        <div class="banner-titulo">
+          <h1>dove</h1>
+          <p>archivo & traducciones</p>
+        </div>
+        <ul class="menu">
+          <li><a href="#inicio"><span>Inicio</span></a></li>
+          <li><a href="#reglas"><span>Reglas y guía</span></a></li>
+          <li><a href="#progreso"><span>Estado actual</span></a></li>
+          <li><a href="#directorios"><span>Directorios</span></a></li>
+          <li><a href="#ejemplo-cap"><span>Ejemplo interactivo</span></a></li>
+        </ul>
+      </div>
+
+      <div class="caja-sidebar perfil">
+        <div class="avatar">🕊️</div>
+        <h2>ramitaonacloud</h2>
+        <p>Espacio personal para textos, historias y traducciones.</p>
+        <div class="stats">
+          <div><strong>1</strong>entrada</div>
+          <div><strong>2</strong>categorías</div>
+          <div><strong>3</strong>etiquetas</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- COLUMNA DERECHA -->
+    <main class="contenido">
+
+      <!-- Tarjeta: Reglas / Bienvenida -->
+      <article class="tarjeta" id="reglas">
+        <h2>Bienvenida &amp; Guía rápida</h2>
+        <div class="meta">
+          <span class="tag">Info</span>
+          <span class="tag">Guía</span>
+        </div>
+        <p>Este es tu sitio base estilo <strong>Gemini</strong>. Puedes editar cualquier texto desde GitHub haciendo clic en el ícono del lápiz del archivo <code>index.html</code>.</p>
+        <p><strong>Puedes editar:</strong> tus reglas de uso, qué proyectos tienes en curso y el índice de tus historias o traducciones.</p>
+      </article>
+
+      <!-- Tarjeta: Estado actual -->
+      <article class="tarjeta" id="progreso">
+        <h2>Estado actual</h2>
+        <div class="meta">Actualizado: 2026</div>
+        <ul>
+          <li><strong>En curso:</strong> Armando la estructura base de la página.</li>
+          <li><strong>Próximo:</strong> Subir el primer capítulo o masterpost.</li>
+        </ul>
+      </article>
+
+      <!-- Tarjeta: Directorios -->
+      <article class="tarjeta" id="directorios">
+        <h2>Directorios</h2>
+        <div class="meta"><span class="tag">Índice</span></div>
+        <ul class="lista-directorio">
+          <li><a href="#ejemplo-cap">Capítulo de ejemplo (interactivo)</a> <span>WIP</span></li>
+          <li><a href="#reglas">Guía y créditos</a> <span>Fijo</span></li>
+        </ul>
+      </article>
+
+      <!-- Tarjeta: Ejemplo de traducción / capítulo interactivo -->
+      <article class="tarjeta" id="ejemplo-cap">
+        <h2>Capítulo de ejemplo (interactivo)</h2>
+        <div class="meta">
+          <span class="tag">Traducción</span>
+          <span class="tag">Demo</span>
+        </div>
+
+        <!-- Botones de pestañas -->
+        <div class="tabs">
+          <button class="tab-btn activo" onclick="cambiarTab(this, 'es')">Español</button>
+          <button class="tab-btn" onclick="cambiarTab(this, 'en')">Original / EN</button>
+          <button class="tab-btn" onclick="cambiarTab(this, 'notas')">Notas</button>
+        </div>
+
+        <div id="es" class="tab-panel activo">
+          <p><strong>Personaje A:</strong> —Llegamos justo antes de que cerraran las puertas.</p>
+          <p><strong>Personaje B:</strong> —Te dije que correr valía la pena.</p>
+          <details>
+            <summary>Ver nota de traducción (clic para abrir)</summary>
+            <p>Aquí puedes explicar un juego de palabras, un apodo o contexto cultural sin llenar el texto principal.</p>
+          </details>
+        </div>
+
+        <div id="en" class="tab-panel">
+          <p><strong>Character A:</strong> "We made it just before they closed the gates."</p>
+          <p><strong>Character B:</strong> "I told you running would be worth it."</p>
+        </div>
+
+        <div id="notas" class="tab-panel">
+          <p>Espacio libre para notas de contexto, fecha de la historia o lista de personajes que aparecen en esta escena.</p>
+        </div>
+      </article>
+
+      <footer>
+        © 2026 dove · Alojado en GitHub Pages
+      </footer>
+    </main>
+  </div>
+
+  <!-- Pequeño script para que funcionen las pestañas -->
+  <script>
+    function cambiarTab(boton, idPanel) {
+      const tarjeta = boton.closest('.tarjeta');
+      tarjeta.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('activo'));
+      tarjeta.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('activo'));
+      boton.classList.add('activo');
+      tarjeta.querySelector('#' + idPanel).classList.add('activo');
+    }
+  </script>
+</body>
+</html>
