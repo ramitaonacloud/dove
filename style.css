@@ -316,3 +316,89 @@ footer {
   .sidebar { position: static; }
   .tarjeta { padding: 20px; }
 }
+
+/* =======================================================
+   LÍNEA DE TIEMPO (TIMELINE)
+   ======================================================= */
+.timeline {
+  position: relative;
+  margin: 20px 0 10px 12px;
+  padding-left: 24px;
+  border-left: 3px solid var(--borde);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 24px;
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  padding: 14px 18px;
+}
+
+/* Puntito en la línea vertical */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -33px;
+  top: 18px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--borde);
+  border: 2px solid var(--tarjeta);
+}
+
+/* Diferenciar visualmente tus historias de los eventos oficiales */
+.timeline-item.propia {
+  border-left: 4px solid var(--acento);
+}
+
+.timeline-item.propia::before {
+  background: var(--acento);
+}
+
+.timeline-item.oficial {
+  border-left: 4px solid var(--link);
+}
+
+.timeline-item.oficial::before {
+  background: var(--link);
+}
+
+.timeline-fecha {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.timeline-titulo {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.timeline-banner {
+  width: 100%;
+  max-height: 140px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--borde);
+  margin: 8px 0;
+  display: block;
+}
+
+/* Espacio reservado para cuando todavía no tenés el banner */
+.timeline-banner-placeholder {
+  width: 100%;
+  padding: 18px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  background: var(--tarjeta);
+  border: 1px dashed var(--borde);
+  border-radius: 4px;
+  margin: 8px 0;
+}
