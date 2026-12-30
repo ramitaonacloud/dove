@@ -6,50 +6,12 @@
   <title>dove — Original Stories &amp; Notes</title>
 
   <style>
-.dialogo {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  background: var(--fondo-nota);
-  border: 1px solid var(--borde);
-  border-left: 4px solid var(--link);
-  border-radius: 6px;
-  padding: 12px 16px;
-  margin: 12px 0;
-}
-
-.dialogo-foto {
-  width: 56px;
-  height: 56px;
-  border-radius: 8px;
-  object-fit: cover;
-  border: 1px solid var(--borde);
-  flex-shrink: 0;
-  background: #fff;
-}
-
-.dialogo-cuerpo {
-  flex: 1;
-}
-
-.dialogo-nombre {
-  font-weight: 700;
-  font-size: 0.9rem;
-  color: var(--link);
-  margin-bottom: 4px;
-}
-
-.dialogo-texto {
-  margin: 0;
-  font-size: 0.95rem;
-}
-    
     /* =======================================================
        CAJITA DE COLORES (cambia solo estos códigos cuando quieras)
        ======================================================= */
     :root {
-      --fondo: #c0d653;           /* Fondo gris clarito clásico de Gemini */
-      --tarjeta: #fff8e0;         /* Fondo de los recuadros blancos */
+      --fondo: #c0d653;           /* Fondo principal */
+      --tarjeta: #fff8e0;         /* Fondo de los recuadros */
       --texto: #1c190e;           /* Color principal de la letra */
       --texto-suave: #1c190e;     /* Fechas, etiquetas y subtítulos */
       --borde: #c0d653;           /* Líneas finitas */
@@ -250,6 +212,46 @@
     .tab-panel { display: none; }
     .tab-panel.activo { display: block; }
 
+    /* Cuadros de diálogo con foto del personaje */
+    .dialogo {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-left: 4px solid var(--link);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+    }
+
+    .dialogo-foto {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--borde);
+      flex-shrink: 0;
+      background: #fff;
+    }
+
+    .dialogo-cuerpo {
+      flex: 1;
+    }
+
+    .dialogo-nombre {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--link);
+      margin-bottom: 4px;
+    }
+
+    .dialogo-texto {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--texto);
+    }
+
     /* Notas desplegables */
     details {
       background: var(--fondo-nota);
@@ -257,12 +259,17 @@
       padding: 10px 14px;
       margin: 12px 0;
       font-size: 0.9rem;
+      color: #fff;
+    }
+
+    details p {
+      margin: 8px 0 0;
     }
 
     summary {
       cursor: pointer;
       font-weight: 600;
-      color: var(--link);
+      color: #fff;
     }
 
     /* Bloques de directorio */
@@ -382,8 +389,22 @@
         </div>
 
         <div id="story-1" class="tab-panel activo">
-          <p><strong>Character A:</strong> "We made it just before they closed the gates."</p>
-          <p><strong>Character B:</strong> "I told you running would be worth it."</p>
+          <div class="dialogo" style="border-left-color: #f57c44;">
+            <img class="dialogo-foto" src="img/character-akahoshi_subaru.png" alt="Subaru Akehoshi">
+            <div class="dialogo-cuerpo">
+              <div class="dialogo-nombre" style="color: #f57c44;">Subaru Akehoshi</div>
+              <p class="dialogo-texto">"We made it just before they closed the gates."</p>
+            </div>
+          </div>
+
+          <div class="dialogo" style="border-left-color: #4f7cac;">
+            <img class="dialogo-foto" src="img/character-hidaka_hokuto.png" alt="Hokuto Hidaka">
+            <div class="dialogo-cuerpo">
+              <div class="dialogo-nombre" style="color: #4f7cac;">Hokuto Hidaka</div>
+              <p class="dialogo-texto">"I told you running would be worth it."</p>
+            </div>
+          </div>
+
           <details>
             <summary>Author note (click to expand)</summary>
             <p>Drop phrasing thoughts, imagery reminders, or foreshadowing here without cluttering the scene.</p>
