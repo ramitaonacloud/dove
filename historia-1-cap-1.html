@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 01 — dove</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="img/favicon.png" />
+</head>
+<body>
+
+  <div class="contenedor">
+    <!-- BARRA LATERAL IZQUIERDA -->
+    <aside class="sidebar">
+      <div class="caja-sidebar">
+        <div class="banner-titulo">
+          <h1>dove</h1>
+          <p>original fiction &amp; notes</p>
+        </div>
+        <ul class="menu">
+          <li><a href="index.html"><span>&larr; Home</span></a></li>
+          <li><a href="historia-1.html"><span>&larr; Story Index</span></a></li>
+          <li><a href="#cap-1"><span>Chapter 01</span></a></li>
+        </ul>
+      </div>
+
+      <div class="caja-sidebar perfil">
+        <div class="avatar">🕊️</div>
+        <h2>ramitaonacloud</h2>
+        <p>Original stories in English with author &amp; lore notes.</p>
+      </div>
+    </aside>
+
+    <!-- COLUMNA DERECHA -->
+    <main class="contenido">
+
+      <article class="tarjeta" id="cap-1">
+        <h2>Chapter 01 — Título del capítulo</h2>
+        <div class="meta">
+          <span class="tag">Story 01</span>
+          <span class="tag">EN</span>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn activo" onclick="cambiarTab(this, 'story-1')">Story (EN)</button>
+          <button class="tab-btn" onclick="cambiarTab(this, 'notes-1')">Notes</button>
+        </div>
+
+        <div id="story-1" class="tab-panel activo">
+          <div class="dialogo" style="border-left-color: #f57c44;">
+            <img class="dialogo-foto" src="img/character-akahoshi_subaru.png" alt="Subaru Akehoshi">
+            <div class="dialogo-cuerpo">
+              <div class="dialogo-nombre" style="color: #f57c44;">Subaru Akehoshi</div>
+              <p class="dialogo-texto">"We made it just before they closed the gates."</p>
+            </div>
+          </div>
+
+          <div class="dialogo" style="border-left-color: #4f7cac;">
+            <img class="dialogo-foto" src="img/character-hidaka_hokuto.png" alt="Hokuto Hidaka">
+            <div class="dialogo-cuerpo">
+              <div class="dialogo-nombre" style="color: #4f7cac;">Hokuto Hidaka</div>
+              <p class="dialogo-texto">"I told you running would be worth it."</p>
+            </div>
+          </div>
+
+          <details>
+            <summary>Author note (click to expand)</summary>
+            <p>Drop phrasing thoughts, imagery reminders, or foreshadowing here without cluttering the scene.</p>
+          </details>
+        </div>
+
+        <div id="notes-1" class="tab-panel">
+          <p>Scene context, tone cues, character beats, and anything you want to keep in mind for future revisions.</p>
+          <details>
+            <summary>Lore / continuity note</summary>
+            <p>Keep track of timelines, motifs, or callbacks to earlier chapters.</p>
+          </details>
+        </div>
+
+        <div class="meta" style="margin-top: 24px; display: flex; justify-content: space-between;">
+          <a href="historia-1.html">&larr; Back to Story Summary</a>
+          <a href="historia-1-cap-2.html">Next Chapter &rarr;</a>
+        </div>
+      </article>
+
+      <footer>
+        © 2026 dove · Hosted on GitHub Pages
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    function cambiarTab(boton, idPanel) {
+      const tarjeta = boton.closest('.tarjeta');
+      tarjeta.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('activo'));
+      tarjeta.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('activo'));
+      boton.classList.add('activo');
+      tarjeta.querySelector('#' + idPanel).classList.add('activo');
+    }
+  </script>
+</body>
+</html>
