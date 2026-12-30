@@ -4,6 +4,44 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>dove — Original Stories &amp; Notes</title>
+/* Cuadros de diálogo con foto del personaje */
+    .dialogo {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--fondo-nota);
+      border: 1px solid var(--borde);
+      border-left: 4px solid var(--link);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+    }
+
+    .dialogo-foto {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;       /* Pon 50% si prefieres foto redonda */
+      object-fit: cover;        /* Evita que la foto se deforme */
+      border: 1px solid var(--borde);
+      flex-shrink: 0;
+      background: #fff;
+    }
+
+    .dialogo-cuerpo {
+      flex: 1;
+    }
+
+    .dialogo-nombre {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--link);
+      margin-bottom: 4px;
+    }
+
+    .dialogo-texto {
+      margin: 0;
+      font-size: 0.95rem;
+    }
   <style>
     /* =======================================================
        CAJITA DE COLORES (cambia solo estos códigos cuando quieras)
